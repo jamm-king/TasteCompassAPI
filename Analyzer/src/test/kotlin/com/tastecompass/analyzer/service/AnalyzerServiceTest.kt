@@ -1,5 +1,6 @@
 package com.tastecompass.analyzer.service
 
+import com.tastecompass.domain.entity.Review
 import com.tastecompass.openai.client.OpenAIClientWrapperImpl
 import com.tastecompass.openai.config.OpenAIConfig
 import kotlinx.coroutines.runBlocking
@@ -20,10 +21,15 @@ class AnalyzerServiceTest {
     lateinit var analyzerService: AnalyzerService
 
     private val logger = LoggerFactory.getLogger(this::class.simpleName)
-    private val review = """Synthetic restaurant review.""".trimIndent()
+    private val text = """Synthetic restaurant review.""".trimIndent()
 
     @Test
     fun `should extract attributes from review`() = runBlocking {
+        val review = Review(
+            source = "tistory",
+            url = "sample",
+            text = text
+        )
         val json = analyzerService.analyze(review)
         logger.info(json.toString())
     }
