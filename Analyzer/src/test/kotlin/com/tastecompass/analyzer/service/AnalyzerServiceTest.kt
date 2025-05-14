@@ -34,6 +34,7 @@ class AnalyzerServiceTest {
         val review = Review(
             source = "tistory",
             url = "sample",
+            address = "sample",
             text = text
         )
         val result = analyzerService.analyze(review)
