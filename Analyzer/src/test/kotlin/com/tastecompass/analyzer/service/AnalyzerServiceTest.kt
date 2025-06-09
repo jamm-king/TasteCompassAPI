@@ -26,7 +26,7 @@ class AnalyzerServiceTest {
     @Autowired
     lateinit var analyzerService: AnalyzerService
 
-    private val logger = LoggerFactory.getLogger(this::class.simpleName)
+    private val logger = LoggerFactory.getLogger(this::class.java)
     private val text = """Synthetic restaurant review.""".trimIndent()
     private val query = """
         포항에서 회 먹을 건데 너무 시끄럽지 않은 곳으로 알려줘
@@ -46,7 +46,8 @@ class AnalyzerServiceTest {
     @Test
     fun `should extract attributes from query`() = runBlocking {
         val result = analyzerService.analyze(query)
-        logger.info("taste: ${result.taste ?: ""}")
-        logger.info("mood: ${result.mood ?: ""}")
+        println("taste: ${result.taste ?: ""}")
+        println("mood: ${result.mood ?: ""}")
+        println("category: ${result.category ?: ""}")
     }
 }
